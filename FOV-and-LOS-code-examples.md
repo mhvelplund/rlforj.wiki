@@ -136,5 +136,5 @@ point to be seen from the start location.</dd>
 <dd><span style="font-family: monospace;">ILosAlgorithm
 a=new PrecisePermissive();</span></dd>
 </dl>
-<br>
-For further examples, browse the src/rlforj/examples directory.
+
+For further examples, browse the [examples](https://github.com/mhvelplund/rlforj/tree/master/src/main/java/rlforj/examples) directory.
