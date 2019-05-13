@@ -1,37 +1,25 @@
-<h2>Fov calculation</h2>
-<br>
+## Fov calculation
+
 First, the data structure that you are using to represent the map, must
 implement <span style="font-family: monospace;">ILosBoard</span>.<br>
-<br>
-<p class="MsoNormal" style=""><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;; color: rgb(127, 0, 85);">public</span></b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;; color: black;">
-</span><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;; color: rgb(127, 0, 85);">interface</span></b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;; color: black;">
-ILosBoard</span><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"><o:p></o:p></span><br>
-<span style="font-size: 10pt; font-family: &quot;Courier New&quot;; color: black;">{</span><br>
-<br>
-<span style="font-size: 10pt; font-family: &quot;Courier New&quot;; color: black;"><span style="">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;; color: rgb(127, 0, 85);">public</span></b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;; color: black;">
-</span><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;; color: rgb(127, 0, 85);">boolean</span></b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;; color: black;">
-contains(</span><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;; color: rgb(127, 0, 85);">int</span></b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;; color: black;">
-x, </span><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;; color: rgb(127, 0, 85);">int</span></b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;; color: black;">
-y);<span style=""></span></span><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"><o:p></o:p></span></p>
-<p class="MsoNormal" style=""><span style="font-size: 10pt; font-family: &quot;Courier New&quot;; color: black;"><span style="">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;; color: rgb(127, 0, 85);">public</span></b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;; color: black;">
-</span><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;; color: rgb(127, 0, 85);">boolean</span></b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;; color: black;">
-isObstacle(</span><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;; color: rgb(127, 0, 85);">int</span></b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;; color: black;">
-x, </span><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;; color: rgb(127, 0, 85);">int</span></b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;; color: black;">
-y);</span><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"><o:p></o:p></span></p>
-<p class="MsoNormal"><span style="font-size: 10pt; font-family: &quot;Courier New&quot;; color: black;"><span style="">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;; color: rgb(127, 0, 85);">public</span></b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;; color: black;">
-</span><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;; color: rgb(127, 0, 85);">void</span></b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;; color: black;">
-visit(</span><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;; color: rgb(127, 0, 85);">int</span></b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;; color: black;">
-x, </span><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;; color: rgb(127, 0, 85);">int</span></b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;; color: black;">
-y);</span><span style="font-size: 10pt; font-family: &quot;Courier New&quot;;"><o:p></o:p></span><br>
-<span style="font-size: 10pt; font-family: &quot;Courier New&quot;; color: black;"><span style=""></span></span><span style="font-size: 10pt; font-family: &quot;Courier New&quot;; color: black;">}</span></p>
-<p class="MsoNormal"><span style="font-size: 10pt; font-family: &quot;Courier New&quot;; color: black;">Then
-create the Fov object and ask for Fov calculation.</span></p>
-<p class="MsoNormal"><span style="font-size: 10pt; font-family: &quot;Courier New&quot;; color: black;">IFovAlgorithm
-a=</span><b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;; color: rgb(127, 0, 85);">new</span></b><span style="font-size: 10pt; font-family: &quot;Courier New&quot;; color: black;">
-ShadowCasting();<br>
-a.visitFieldOfView(board, originX, originY, radius);</span></p>
-<p class="MsoNormal"><span style="font-family: monospace;">board.isObstacle()</span>
-will be called to decide if the location can be seen through. <span style="font-family: monospace;">board.visit()</span>
+
+```java
+public interface ILosBoard
+{
+      public boolean contains(int x, int y);
+      public boolean isObstacle(int x, int y);
+      public void visit(int x, int y);
+}
+```
+
+Then create the Fov object and ask for Fov calculation.
+
+```java
+IFovAlgorithm a=new ShadowCasting();
+a.visitFieldOfView(board, originX, originY, radius);
+```
+
+`board.isObstacle()` will be called to decide if the location can be seen through. `board.visit()`
 will be called on each visible board location. For the algorithms
 implemented here, it is guaranteed that</p>
 <ol>
